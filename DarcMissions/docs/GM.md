@@ -50,7 +50,7 @@ Some of the ``dc_missionConfig.json`` parameters can be changed while the game i
 <img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_scenarioproperties.jpg" width=30% height=30%>
 
 ### Enemy Factions
-``Enemy Factions`` is a header row. It always shows ``Yes`` and can't be edited. Under it is a slider for each faction in the scenario, named ``Faction name (KEY)``, e.g. ``FIA (FIA)``.
+``Enemy Factions`` is just a header row. It always shows ``Yes`` and can't be edited. Under it is a slider for each faction in the scenario.
 
 The slider value is the weight of the faction: how many times the faction key is in ``enemyFactions``. The mission AI faction is picked randomly from the list, so a higher weight means more missions with that faction. For example:
 - FIA 1, USSR 2 → ``["FIA", "USSR", "USSR"]``. 33% of missions with FIA, 66% with USSR.
