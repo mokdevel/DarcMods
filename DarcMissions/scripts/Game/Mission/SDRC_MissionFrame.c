@@ -109,17 +109,17 @@ class SDRC_MissionFrame
 		//Initialize compatibility for mods
 		SDRC_Compat.Init();
 		
-		//Fix seconds to ms
+		//m_Config stays in seconds, as it can be saved back to the json (SaveConfig)
 		SDRC_Log.Add("[SDRC_MissionFrame] Waiting for " + m_Config.missionStartDelay + " seconds before spawning missions.", LogLevel.NORMAL);
-		m_Config.missionStartDelay = m_Config.missionStartDelay * 1000;		//sec to ms
-		
+		int startDelayMs = m_Config.missionStartDelay * 1000;		//sec to ms
+
 		if (SDRC_Conf.SHOW_DEBUG)
 		{
 			SDRC_DevHelper.SDRC_DevDump();
 		}
-		
+
 		//Start the mission framework.
-		GetGame().GetCallqueue().CallLater(MissionCycleManager, m_Config.missionStartDelay, false);
+		GetGame().GetCallqueue().CallLater(MissionCycleManager, startDelayMs, false);
 	}
 	
 	//------------------------------------------------------------------------------------------------
@@ -472,8 +472,66 @@ class SDRC_MissionFrame
 	
 	//------------------------------------------------------------------------------------------------
 	/*!
+	Change the dynamic mission count at runtime (GM settings).
+	\param count Amount of missions. -1 = calculated from the world size.
+	*/
+	void SetMissionCountDynamic(int count)
+	{
+		m_Config.missionDynamic.count = count;
+		m_iMissionCountDynamicMax = SDRC_MissionHelper.GetMissionCountForWorld(m_Config.missionDynamic.count, m_Config.missionDynamic.countMul);
+		SDRC_Log.Add("[SDRC_MissionFrame:SetMissionCountDynamic] Max dynamic mission count: " + m_iMissionCountDynamicMax, LogLevel.NORMAL);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	/*!
+	Change the static mission count at runtime (GM settings).
+	Resets the static spawn tries so that a raised count is filled up.
+	\param count Amount of missions. -1 = calculated from the world size.
+	*/
+	void SetMissionCountStatic(int count)
+	{
+		m_Config.missionStatic.count = count;
+		m_iMissionCountStaticMax = SDRC_MissionHelper.GetMissionCountForWorld(m_Config.missionStatic.count, m_Config.missionStatic.countMul);
+		//Just to be on the safe side. In theory, this is only needed at the time when server is starting.
+		m_iStaticTryCount = 0;
+		m_iStaticTryLimit = m_iMissionCountStaticMax * 2;
+		SDRC_Log.Add("[SDRC_MissionFrame:SetMissionCountStatic] Max static mission count: " + m_iMissionCountStaticMax, LogLevel.NORMAL);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	/*!
+	Change the enemy factions at runtime (GM settings). Affects missions spawned after the change.
+	*/
+	void SetEnemyFactions(notnull array<string> enemyFactions)
+	{
+		m_Config.enemyFactions = enemyFactions;
+
+		SCR_BaseGameMode baseGameMode = SCR_BaseGameMode.Cast(GetGame().GetGameMode());
+		if (baseGameMode && baseGameMode.m_SDRC_Core)
+		{
+			baseGameMode.m_SDRC_Core.m_EnemyListHelper.SetEnemyFactions(m_Config.enemyFactions);
+		}
+		SDRC_Log.Add("[SDRC_MissionFrame:SetEnemyFactions] Enemy factions: " + m_Config.enemyFactions, LogLevel.NORMAL);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	/*!
+	Save m_Config to the mission frame json (DC_MISSIONCONFIG_FILE_FRAME). Used when the GM changes the
+	DarcMods settings in Scenario properties. Server only.
+	*/
+	void SaveConfig()
+	{
+		if (!Replication.IsServer())
+			return;
+
+		SDRC_Log.Add("[SDRC_MissionFrame:SaveConfig] Saving mission frame config.", LogLevel.NORMAL);
+		m_DC_MissionFrameJsonApi.Save(m_Config, SDRC_Config.Cast(m_Config));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	/*!
 	Checks if the delay between missions has passed.
-	*/	
+	*/
 	protected int getMissionDelayWait()
 	{
 		int delayTime = m_iLastMissionSpawnTime + m_Config.missionDynamic.delayBetween;

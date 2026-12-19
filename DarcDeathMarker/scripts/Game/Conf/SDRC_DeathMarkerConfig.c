@@ -42,7 +42,7 @@ class SDRC_DeathMarkerConfig : SDRC_Config
 		#endif
 		#ifndef SDRC_RELEASE
 			markerLifeTime = 20;
-			visibility = SDRC_EDeathMarkerVisibility.FACTION;
+			visibility = SDRC_EDeathMarkerVisibility.PLAYER;
 		#endif
 	}	
 }
