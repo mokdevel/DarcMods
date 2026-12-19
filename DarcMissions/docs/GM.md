@@ -47,6 +47,8 @@ Some of the ``dc_missionConfig.json`` parameters can be changed while the game i
 | Static missions | ``missionStatic.count`` | -1 - 50 |
 | Delay between static missions | ``missionStatic.delayBetween`` | 0 - 30 min |
 
+<img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_scenarioproperties.jpg" width=30% height=30%>
+
 ### Enemy Factions
 ``Enemy Factions`` is a header row. It always shows ``Yes`` and can't be edited. Under it is a slider for each faction in the scenario, named ``Faction name (KEY)``, e.g. ``FIA (FIA)``.
 
