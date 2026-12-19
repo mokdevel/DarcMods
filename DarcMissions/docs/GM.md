@@ -59,8 +59,10 @@ Notes
 - Factions in ``enemyFactions`` that are not in the scenario (e.g., from a mod that is not loaded) are kept as they are.
 - The change affects missions spawned after the change. Running missions are not changed.
 
+Details on factions is here: [Factions](./MISSIONCONFIG.md#factions)
+
 ### Mission count
-``Dynamic missions`` and ``Static missions`` set the maximum amount of missions. -1 means the count is calculated from the map size (see ``countMul`` in [Mission configuration](./MISSIONCONFIG.md)).
+``Dynamic missions`` and ``Static missions`` set the maximum amount of missions. For more details on mission count, see: [Mission count](./MISSIONFRAME.md#mission-count)).
 - Dynamic missions: the new maximum is used immediately. If you lower the count, running missions are not removed but new ones are not spawned until the count is below the maximum.
 - Static missions: the static mission spawning is restarted with the new maximum, so raising the count spawns more static missions.
 
@@ -69,7 +71,7 @@ The delays are shown in minutes (0-30 min, 0.5 min steps) and saved in seconds.
 - ``Delay between dynamic missions`` is the minimum time between dynamic mission spawns.
 - ``Delay between static missions`` is the time between static mission spawns. 0 means as fast as possible (1 second).
 
-The new delay is used for the next mission spawn.
+The new delay is used for the next mission spawn. For details, see: [Mission type](./MISSIONCONFIG.md#mission-type)
 
 ### Saving
 When you close ``Scenario properties`` with ``Confirm``, the changed values are applied and ``dc_missionConfig.json`` is saved on the server. The values are used also after a server restart. If you close with ``Cancel`` or nothing was changed, the file is not saved.
