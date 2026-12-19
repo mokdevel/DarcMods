@@ -37,7 +37,7 @@ These are shown as red circles on the map.
 <img src="https://github.com/mokdevel/DarcMods/blob/main/pics/s_gm_nva01.jpg" width=30% height=30%>
 
 ### Mission stats
-GMs have a mission stats panel in the map. Open the map (``M``) and click the list icon in the map tool menu. The icon is shown only for players with full GM rights.
+GMs have a mission stats panel in the map. Open the map and click the list icon in the map tool menu. The icon is shown only for players with full GM rights.
 
 The panel has two tabs. Newest missions are shown first.
 - **Active**: missions that are starting or running, with the mission id, type and state (``INIT``, ``SPAWN``, ``ACTIVE``, ``END``).
@@ -53,7 +53,7 @@ Notes
 - The stats are kept on the server and sent only to players with GM rights. They are refreshed every 5 seconds while the panel is open.
 - The newest 200 missions are shown.
 - The stats are not saved. They start from zero when the server restarts.
-- The panel is in the normal map (``Configs/Map/MapFullscreen.conf`` and ``MapFullscreenCoop.conf``). It is not in the GM editor map.
+- The panel is in the normal map and is not in the GM editor map.
 
 ## Scenario properties - DarcMods tab
 Some of the ``dc_missionConfig.json`` parameters can be changed while the game is running. Open ``Scenario properties`` in GM and select the ``DarcMods`` tab. The values are changed on the server.
