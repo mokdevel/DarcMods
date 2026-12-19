@@ -17,10 +17,19 @@ int version : Version number of the file for author use. Not used in game.
 string author : Author of the file. Not used in game.
 string comment : Generic comment to describe the file. Not used in game.
 int markerLifeTime : (seconds) How long the marker is visible on map.
-bool visibleOnlyToFaction : If true, the markers will only be visible for players in the same faction.
+SDRC_EDeathMarkerVisibility visibility : Who sees the marker.
+  0 = NONE : No death marker is created.
+  1 = EVERYONE : Everyone sees the marker.
+  2 = FACTION : Only players in the same faction as the dead player.
+  3 = PLAYER : Only the player who died.
 ```
 
 # Version history
+
+## 202612xx
+Main feature: 
+* DeathMarker visibility can be limited also to the player.
+* 
 
 ## 202609xx
 Fixes:

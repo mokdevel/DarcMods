@@ -78,25 +78,27 @@ class SDRC_MapMarkerHelper
 		
 		markerst.SetType(markerType);
 		
-		markerst.SetCustomText(title);
-		if (faction)
+		//Use the faction name as text only when no title was given
+		if (faction && title == " ")
 		{
-			markerst.SetCustomText(faction.GetFactionName());
+			title = faction.GetFactionName();
 		}
+		markerst.SetCustomText(title);
 		markerst.SetWorldPos(pos[0], pos[2]);
 		markerst.SetIconEntry(icon);
-		mapMarkerMgr.InsertStaticMarker(markerst, false, true);		
 
-		//Handle visibility
+		//Handle visibility. NOTE: Must be set before InsertStaticMarker, as the marker is synced to clients on insert.
 		if (faction)
 		{
-			int fIndex = GetGame().GetFactionManager().GetFactionIndex(faction);		
+			int fIndex = GetGame().GetFactionManager().GetFactionIndex(faction);
 			markerst.AddMarkerFactionFlags(fIndex);		//Limit visibility
 		}
 		else
 		{
 			markerst.SetMarkerFactionFlags(0);			//Everyone can see the markers
 		}
+
+		mapMarkerMgr.InsertStaticMarker(markerst, false, true);
 						
 		DC_Mmarker dcmarker = new DC_Mmarker(lifetime);
 		dcmarker.id = id;

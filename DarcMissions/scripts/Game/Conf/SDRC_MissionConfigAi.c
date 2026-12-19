@@ -68,12 +68,12 @@ class SDRC_MissionConfigAi : Managed
 			sk = skill * coef;
 		}		
 		
-		if (sk < 10) 				{sk = EAISkill.NOOB;}			
+		if (sk < 20) 				{sk = EAISkill.NOOB;}
 		if (sk >= 20 && sk < 50)	{sk = EAISkill.ROOKIE;}
 		if (sk >= 50 && sk < 70)	{sk = EAISkill.REGULAR;}
 		if (sk >= 70 && sk < 80)	{sk = EAISkill.VETERAN;}
 		if (sk >= 80 && sk < 100)	{sk = EAISkill.EXPERT;}
-		if (sk > 100)				{sk = EAISkill.CYLON;}
+		if (sk >= 100)				{sk = EAISkill.CYLON;}
 		
 		return sk;
 	}
@@ -92,6 +92,6 @@ class SDRC_MissionConfigAi : Managed
 			float coef = m_BaseGameMode.missionFrame.m_Config.missionDifficulty.aiPerceptionCoef[difficulty];
 			perc = perception * coef;
 		}		
-		return perception;
+		return perc;
 	}			
 }

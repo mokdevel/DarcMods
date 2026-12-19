@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "6B1D4E8A11C2D3E4"
+ components {
+  SDRC_RplDeathMarkerComp "{6B1D4E8A11C2D3F1}" {
+  }
+  RplComponent "{6B1D4E8A11C2D3F2}" {
+   Streamable Disabled
+  }
+  Hierarchy "{6B1D4E8A11C2D3F3}" {
+  }
+ }
+}

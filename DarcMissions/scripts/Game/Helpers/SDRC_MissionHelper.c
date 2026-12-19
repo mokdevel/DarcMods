@@ -210,6 +210,7 @@ class SDRC_MissionHelper
 		
 		//bool success = false;
 
+		//If vehicle spawn fails, return.
 		if (!vehicle)
 		{			
 			return -1;			
