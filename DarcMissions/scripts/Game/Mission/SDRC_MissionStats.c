@@ -32,7 +32,14 @@ class SDRC_MissionStats
 		}
 	}	
 	
-	//------------------------------------------------------------------------------------------------	
+	//------------------------------------------------------------------------------------------------
+	//! [Server] All mission stats, oldest first. Do not modify the returned list.
+	static array<ref SDRC_MissionStat> GetAll()
+	{
+		return m_MissionStatList;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static void Add(string id, int requestId, SDRC_EMissionType type, SDRC_EMissionState state, SDRC_EMissionSuccess success)
 	{
 		ref SDRC_MissionStat stat = new SDRC_MissionStat();

@@ -44,9 +44,10 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 	[Attribute("5", desc: "Refresh interval while the panel is open (seconds)", params: "1 60")]
 	protected int m_iRefreshInterval;
 
+	protected const int ROWS_PER_PAGE = 15;			//Missions shown at a time. Use the < > buttons for more.
 	protected const float PANEL_WIDTH = 420;
+	protected const float PANEL_HEIGHT = 450;		//Tabs (40) + summary (30) + 15 rows of 24 (360) + bottom padding. Fixed, see SDRC_MissionStats.layout.
 	protected const float PANEL_GAP = 4;
-	protected const float PANEL_MIN_HEIGHT = 300;
 
 	protected SCR_MapToolMenuUI m_ToolMenu;
 	protected SCR_MapToolEntry m_ToolMenuEntry;
@@ -55,12 +56,14 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 	protected Widget m_wPanel;
 	protected Widget m_wTabs;
 	protected Widget m_wList;
+	protected Widget m_wPrevButton;
+	protected Widget m_wNextButton;
 	protected TextWidget m_wSummary;
 	protected ref array<Widget> m_aTabWidgets = {};
 
 	protected SDRC_EMissionStatsTab m_eTab = SDRC_EMissionStatsTab.ACTIVE;
 	protected bool m_bOpened;
-	protected bool m_bWantedOpen;			//Open state to restore when the map is opened again
+	protected int m_iFirstRow;				//Index of the first shown mission in the selected tab (paging)
 
 	//------------------------------------------------------------------------------------------------
 	override void Init()
@@ -94,13 +97,12 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 			playerComp.GetOnMissionStatsReceived().Insert(OnMissionStatsReceived);
 
 		CreatePanel();
-		SetOpen(m_bWantedOpen && IsGM());
+		SetOpen(false);		//Always closed when the map opens. Opened from the tool menu.
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override protected void OnMapClose(MapConfiguration config)
 	{
-		m_bWantedOpen = m_bOpened;
 		SetOpen(false);
 
 		if (m_EditorManager)
@@ -116,6 +118,8 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 		m_wPanel = null;
 		m_wTabs = null;
 		m_wList = null;
+		m_wPrevButton = null;
+		m_wNextButton = null;
 		m_wSummary = null;
 		m_aTabWidgets.Clear();
 
@@ -146,10 +150,17 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 	//------------------------------------------------------------------------------------------------
 	protected void CreatePanel()
 	{
-		if (m_wPanel || !m_RootWidget)
+		if (m_wPanel)
 			return;
 
-		m_wPanel = GetGame().GetWorkspace().CreateWidgets(m_sPanelLayout, m_RootWidget);
+		//Same widget tree as the tool menu, so the panel is drawn on the same level and positions match
+		Widget parent = m_MapEntity.GetMapMenuRoot();
+		if (!parent)
+			parent = m_RootWidget;
+		if (!parent)
+			return;
+
+		m_wPanel = GetGame().GetWorkspace().CreateWidgets(m_sPanelLayout, parent);
 		if (!m_wPanel)
 		{
 			SDRC_Log.Add("[SDRC_MapMissionStatsUI:CreatePanel] Could not create the panel: " + m_sPanelLayout, LogLevel.ERROR);
@@ -163,6 +174,9 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 		CreateTab(SDRC_EMissionStatsTab.ACTIVE, "Active");
 		CreateTab(SDRC_EMissionStatsTab.COMPLETED, "Completed");
 		UpdateTabColors();
+
+		m_wPrevButton = CreatePageButton("<");
+		m_wNextButton = CreatePageButton(">");
 
 		m_wPanel.SetVisible(false);
 	}
@@ -190,6 +204,46 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Page button (< or >), same look as the tabs
+	protected Widget CreatePageButton(string text)
+	{
+		if (!m_wTabs)
+			return null;
+
+		Widget button = GetGame().GetWorkspace().CreateWidgets(m_sTabLayout, m_wTabs);
+		if (!button)
+			return null;
+
+		TextWidget textWidget = TextWidget.Cast(button.FindAnyWidget("m_wText"));
+		if (textWidget)
+			textWidget.SetText(text);
+
+		Widget background = button.FindAnyWidget("m_wBackground");
+		if (background)
+			background.SetColor(GUIColors.DEFAULT_GLOW);
+
+		SCR_ScriptedWidgetComponent comp = SCR_ScriptedWidgetComponent.Cast(button.FindHandler(SCR_TaskListTabEntryUIComponent));
+		if (comp)
+			comp.m_OnClick.Insert(OnPageClicked);
+
+		return button;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void OnPageClicked(SCR_ScriptedWidgetComponent comp)
+	{
+		if (!comp)
+			return;
+
+		if (comp.GetRootWidget() == m_wPrevButton)
+			m_iFirstRow -= ROWS_PER_PAGE;
+		else
+			m_iFirstRow += ROWS_PER_PAGE;
+
+		RefreshList();		//Clamps m_iFirstRow
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void OnTabClicked(SCR_ScriptedWidgetComponent comp)
 	{
 		if (!comp)
@@ -200,6 +254,7 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 			return;
 
 		m_eTab = idx;
+		m_iFirstRow = 0;
 		UpdateTabColors();
 		RefreshList();
 	}
@@ -257,11 +312,13 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Place the panel right of the tool menu and use the same height, like the vanilla task list
+	//! Place the panel right of the tool menu, top aligned with it. The size is fixed (15 missions).
 	protected void UpdatePanelPosition()
 	{
 		if (!m_wPanel || !m_ToolMenu)
 			return;
+
+		FrameSlot.SetSize(m_wPanel, PANEL_WIDTH, PANEL_HEIGHT);
 
 		Widget toolMenuBackground = m_ToolMenu.GetBackgroundWidget();
 		if (!toolMenuBackground)
@@ -273,13 +330,17 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 		toolMenuBackground.GetScreenPos(x, y);
 		toolMenuBackground.GetScreenSize(w, h);
 
+		//Panel position is relative to its parent widget
+		float parentX, parentY;
+		Widget parent = m_wPanel.GetParent();
+		if (parent)
+			parent.GetScreenPos(parentX, parentY);
+
 		WorkspaceWidget workspace = GetGame().GetWorkspace();
-		float posX = workspace.DPIUnscale(x + w) + PANEL_GAP;
-		float posY = workspace.DPIUnscale(y);
-		float height = Math.Max(PANEL_MIN_HEIGHT, workspace.DPIUnscale(h));
+		float posX = workspace.DPIUnscale(x + w - parentX) + PANEL_GAP;
+		float posY = workspace.DPIUnscale(y - parentY);
 
 		FrameSlot.SetPos(m_wPanel, posX, posY);
-		FrameSlot.SetSize(m_wPanel, PANEL_WIDTH, height);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -298,7 +359,7 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Rebuild the list for the selected tab. Newest missions first.
+	//! Rebuild the list for the selected tab. Newest missions first, ROWS_PER_PAGE at a time.
 	protected void RefreshList()
 	{
 		if (!m_wList)
@@ -309,11 +370,17 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 		array<ref SDRC_MissionStatView> stats;
 		SDRC_RplPlayerComp playerComp = SDRC_RplPlayerComp.FindLocalInstance();
 		if (playerComp)
+		{
 			stats = playerComp.GetMissionStats();
+		}
 
 		if (!stats)
+		{
 			stats = {};
+		}
 
+		//Counts and the missions of the selected tab, newest first
+		array<SDRC_MissionStatView> tabStats = {};
 		int activeCount, completedCount, winCount, loseCount;
 		for (int i = stats.Count() - 1; i >= 0; i--)
 		{
@@ -334,11 +401,57 @@ class SDRC_MapMissionStatsUI : SCR_MapUIBaseComponent
 			}
 
 			if (isActive == (m_eTab == SDRC_EMissionStatsTab.ACTIVE))
-				AddRow(stat);
+				tabStats.Insert(stat);
+		}
+
+		//Page
+		int total = tabStats.Count();
+		int lastPageFirst = 0;
+		if (total > 0)
+		{
+			lastPageFirst = ((total - 1) / ROWS_PER_PAGE) * ROWS_PER_PAGE;
+		}
+			
+		m_iFirstRow = Math.ClampInt(m_iFirstRow, 0, lastPageFirst);
+		int lastRow = m_iFirstRow + ROWS_PER_PAGE;
+		if (lastRow > total)
+		{
+			lastRow = total;
+		}
+
+		for (int row = m_iFirstRow; row < lastRow; row++)
+		{
+			AddRow(tabStats[row]);
+		}
+
+		if (m_wPrevButton)
+		{
+			m_wPrevButton.SetOpacity(BoolToOpacity(m_iFirstRow > 0));
+		}
+		
+		if (m_wNextButton)
+		{
+			m_wNextButton.SetOpacity(BoolToOpacity(lastRow < total));
 		}
 
 		if (m_wSummary)
-			m_wSummary.SetText("Active " + activeCount + "  |  Completed " + completedCount + "  |  Won " + winCount + "  |  Lost " + loseCount);
+		{
+			string pageText = "0 / 0";
+			if (total > 0)
+				pageText = (m_iFirstRow + 1).ToString() + "-" + lastRow + " / " + total;
+
+			m_wSummary.SetText("Active " + activeCount + "  |  Completed " + completedCount + "  |  Won " + winCount + "  |  Lost " + loseCount + "  |  " + pageText);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Page buttons are dimmed when there is nothing to show in that direction
+	protected float BoolToOpacity(bool enabled)
+	{
+		if (enabled)
+			return 1;
+
+		return 0.3;
 	}
 
 	//------------------------------------------------------------------------------------------------

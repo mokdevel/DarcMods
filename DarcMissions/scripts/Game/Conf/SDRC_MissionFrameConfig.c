@@ -36,7 +36,7 @@
 		private const int SDRC_MISSION_MIN_DISTANCE = 200;		
 		private const int SDRC_PLAYER_MIN_DISTANCE = 10;//300;		
 		private const int SDRC_PLAYER_MAX_DISTANCE = 1200;		
-		private const int SDRC_MISSION_COUNT_DYNAMIC = 0;//10;//3;//3;//8;
+		private const int SDRC_MISSION_COUNT_DYNAMIC = 13;//10;//3;//3;//8;
 		private const float SDRC_MISSION_COUNT_DYNAMIC_MUL = 2.0;
 		private const int SDRC_MISSION_COUNT_STATIC = 10;
 		private const float SDRC_MISSION_COUNT_STATIC_MUL = 3;
@@ -233,16 +233,16 @@ class SDRC_MissionFrameConfig : SDRC_Config
 //			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.HUNTER);
 //			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.HVTITEM);
 //			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.HVTVIP);
-			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.OCCUPATION);
+//			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.OCCUPATION);
 //			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.PATROL);
 //			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.ROADBLOCK);
 //			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.SQUATTERS);
 //			missionDynamic.missionTypeArray.Insert(SDRC_EMissionType.STASH);
-//			missionDynamic.missionTypeArray = {SDRC_EMissionType.CHOPPER, SDRC_EMissionType.CONVOY, SDRC_EMissionType.CRASHSITE, SDRC_EMissionType.HUNTER, SDRC_EMissionType.HVTITEM, SDRC_EMissionType.HVTVIP, SDRC_EMissionType.OCCUPATION, SDRC_EMissionType.PATROL, SDRC_EMissionType.ROADBLOCK, SDRC_EMissionType.SQUATTERS, SDRC_EMissionType.STASH};
+			missionDynamic.missionTypeArray = {SDRC_EMissionType.CHOPPER, SDRC_EMissionType.CONVOY, SDRC_EMissionType.CRASHSITE, SDRC_EMissionType.HUNTER, SDRC_EMissionType.HVTITEM, SDRC_EMissionType.HVTVIP, SDRC_EMissionType.OCCUPATION, SDRC_EMissionType.PATROL, SDRC_EMissionType.ROADBLOCK, SDRC_EMissionType.SQUATTERS, SDRC_EMissionType.STASH};
 //			missionDynamic.missionTypeArray = {SDRC_EMissionType.CRASHSITE, SDRC_EMissionType.HUNTER, SDRC_EMissionType.HVTITEM, SDRC_EMissionType.HVTVIP, SDRC_EMissionType.OCCUPATION, SDRC_EMissionType.PATROL, SDRC_EMissionType.SQUATTERS};
 		
 //			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.CHOPPER);
-			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.CONVOY);
+//			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.CONVOY);
 //			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.CRASHSITE);
 //			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.HUNTER);
 //			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.HVTITEM);
@@ -253,7 +253,7 @@ class SDRC_MissionFrameConfig : SDRC_Config
 //			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.SQUATTERS);
 //			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.STASH);
 //			missionStatic.missionTypeArray.Insert(SDRC_EMissionType.PATROL);
-//			missionStatic.missionTypeArray = {SDRC_EMissionType.CHOPPER, SDRC_EMissionType.CONVOY, SDRC_EMissionType.CRASHSITE, SDRC_EMissionType.HUNTER, SDRC_EMissionType.HVTITEM, SDRC_EMissionType.HVTVIP, SDRC_EMissionType.OCCUPATION, SDRC_EMissionType.PATROL, SDRC_EMissionType.ROADBLOCK, SDRC_EMissionType.SQUATTERS, SDRC_EMissionType.STASH};
+			missionStatic.missionTypeArray = {SDRC_EMissionType.CHOPPER, SDRC_EMissionType.CONVOY, SDRC_EMissionType.CRASHSITE, SDRC_EMissionType.HUNTER, SDRC_EMissionType.HVTITEM, SDRC_EMissionType.HVTVIP, SDRC_EMissionType.OCCUPATION, SDRC_EMissionType.PATROL, SDRC_EMissionType.ROADBLOCK, SDRC_EMissionType.SQUATTERS, SDRC_EMissionType.STASH};
 //			missionStatic.missionTypeArray = {SDRC_EMissionType.HVTITEM, SDRC_EMissionType.HVTVIP, SDRC_EMissionType.OCCUPATION, SDRC_EMissionType.SQUATTERS, SDRC_EMissionType.STASH};
 		
 		#endif

@@ -39,7 +39,7 @@ These are shown as red circles on the map.
 ### Mission stats
 GMs have a mission stats panel in the map. Open the map and click the list icon in the map tool menu. The icon is shown only for players with full GM rights.
 
-The panel has two tabs. Newest missions are shown first.
+The panel has two tabs. Newest missions are shown first, 15 at a time. Use the ``<`` and ``>`` buttons next to the tabs to see newer and older missions.
 - **Active**: missions that are starting or running, with the mission id, type and state (``INIT``, ``SPAWN``, ``ACTIVE``, ``END``).
 - **Completed**: missions that have ended, with the mission id, type and result.
   - ``WIN`` (green): the mission was won.
@@ -47,7 +47,7 @@ The panel has two tabs. Newest missions are shown first.
   - ``DELETED`` (grey): the mission was deleted before it ended, e.g. by GM.
   - ``FAILED TO START`` (grey): the mission could not start, e.g. no valid position was found.
 
-Above the list is a summary of the counts: active, completed, won and lost missions.
+Above the list is a summary of the counts: active, completed, won and lost missions, and which missions of the tab are shown (e.g. ``1-15 / 20``).
 
 Notes
 - The stats are kept on the server and sent only to players with GM rights. They are refreshed every 5 seconds while the panel is open.

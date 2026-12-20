@@ -8,8 +8,8 @@ FrameWidgetClass {
   OffsetTop 0
   SizeX 420
   OffsetRight -420
-  SizeY 400
-  OffsetBottom -400
+  SizeY 450
+  OffsetBottom -450
   Alignment 0 0
  }
  "Z Order" 5
@@ -23,6 +23,7 @@ FrameWidgetClass {
     OffsetRight 0
     OffsetBottom 0
    }
+   Clipping True
    {
     SmartPanelWidgetClass "{6B3C10A1E2F40104}" {
      Name "Background"
@@ -38,7 +39,7 @@ FrameWidgetClass {
      Name "Content"
      Slot OverlayWidgetSlot "{6B3C10A1E2F40107}" {
       HorizontalAlign 3
-      VerticalAlign 3
+      VerticalAlign 0
      }
      {
       VerticalLayoutWidgetClass "{6B3C10A1E2F40108}" {
@@ -81,30 +82,20 @@ FrameWidgetClass {
        "Font Size" 14
        "Min Font Size" 14
       }
-      OverlayWidgetClass "{6B3C10A1E2F40112}" {
-       Name "ListArea"
+      SizeLayoutWidgetClass "{6B3C10A1E2F40112}" {
+       Name "ListSize"
        Slot LayoutSlot "{6B3C10A1E2F40113}" {
-        Padding 10 0 6 10
-        SizeMode Fill
-        FillWeight 1
+        Padding 10 0 10 10
        }
+       Clipping True
+       AllowHeightOverride 1
+       HeightOverride 360
        {
-        ScrollLayoutWidgetClass "{6B3C10A1E2F40114}" {
-         Name "Scroll"
-         Slot OverlayWidgetSlot "{6B3C10A1E2F40115}" {
+        VerticalLayoutWidgetClass "{6B3C10A1E2F40116}" {
+         Name "List"
+         Slot AlignableSlot "{6B3C10A1E2F40117}" {
           HorizontalAlign 3
-          VerticalAlign 3
-         }
-         style Small
-         {
-          VerticalLayoutWidgetClass "{6B3C10A1E2F40116}" {
-           Name "List"
-           Slot AlignableSlot "{6B3C10A1E2F40117}" {
-            HorizontalAlign 3
-            VerticalAlign 0
-           }
-           Clipping False
-          }
+          VerticalAlign 0
          }
         }
        }
