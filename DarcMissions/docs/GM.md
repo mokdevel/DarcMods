@@ -22,12 +22,19 @@ Show information by clicking on a symbol
 
 ## Map functionality
 
+Map has three different functionalities:
+* [PLR] : Normal player has the map view open
+* [GM PLR] : Player with GM privileges has the map view open.
+* [GM mode] : Player has entered GM view by pressing ``Y`` and opened map.
+
 ### Mission markers
-- Click on an icon, to get some intel about the mission
-- Keep cursor on top of the icon and press delete-key. The mission will end and despawn.
+- [PLR / GM PLR] Click on an icon, to get some intel about the mission
+- [GM mode] Click on an icon, to get some intel and details about the mission.
+- [GM mode] Keep cursor on top of the icon and press delete-key. The mission will end and despawn.
 
 ### Non Valid Areas
-These are shown as red circles on the map.
+This only works in [GM mode]
+- Non Valid Areas are shown as red circles on the map.
 - Click on an icon, to get some intel about the area.
 - Edit the size of a NonValidArea in GM view. Hover on top of the red circle on map. Hold Left Control and use scroll wheel to change size. 
   - Known issue: You need to re-press Left Control if you change the mouse wheel direction. 
@@ -37,6 +44,7 @@ These are shown as red circles on the map.
 <img src="https://github.com/mokdevel/DarcMods/blob/main/pics/s_gm_nva01.jpg" width=30% height=30%>
 
 ### Mission stats
+This only works for [GM PLR]
 GMs have a mission stats panel in the map. Open the map and click the list icon in the map tool menu. The icon is shown only for players with full GM rights.
 
 The panel has two tabs. Newest missions are shown first, 15 at a time. Use the ``<`` and ``>`` buttons next to the tabs to see newer and older missions.
@@ -54,6 +62,9 @@ Notes
 - The newest 200 missions are shown.
 - The stats are not saved. They start from zero when the server restarts.
 - The panel is in the normal map and is not in the GM editor map.
+
+<img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_missionsactive.jpg" width=30% height=30%> 
+<img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_missionscompleted.jpg" width=30% height=30%>
 
 ## Scenario properties - DarcMods tab
 Some of the ``dc_missionConfig.json`` parameters can be changed while the game is running. Open ``Scenario properties`` in GM and select the ``DarcMods`` tab. The values are changed on the server.
