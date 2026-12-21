@@ -24,11 +24,11 @@ Show information by clicking on a symbol
 
 Map has three different functionalities:
 * [PLR] : Normal player has the map view open
-* [GM PLR] : Player with GM privileges has the map view open.
+* [GM] : Player with GM privileges has the map view open.
 * [GM mode] : Player has entered GM view by pressing ``Y`` and opened map.
 
 ### Mission markers
-- [PLR / GM PLR] : Click on an icon, to get some intel about the mission
+- [PLR/GM] : Click on an icon, to get some intel about the mission
 - [GM mode] : Click on an icon, to get some intel and details about the mission.
 - [GM mode] : Keep cursor on top of the icon and press ``DELETE`` on keyboard.. The mission will end and despawn.
 
@@ -36,16 +36,15 @@ Map has three different functionalities:
 This only works in [GM mode]
 - Non Valid Areas are shown as red circles on the map.
 - Click on an icon, to get some intel about the area.
-- Edit the size of a NonValidArea in GM view. Hover on top of the red circle on map. Hold Left Control and use scroll wheel to change size. 
-  - Known issue: You need to re-press Left Control if you change the mouse wheel direction. 
+- Edit the size of a NonValidArea in GM view. Hover on top of the red circle on map. Hold ``LEFT CTRL`` and use scroll wheel to change size. 
+  - Known issue: You need to re-press ``LEFT CTRL`` if you change the mouse wheel direction. 
 - You can delete a NonValidArea in GM view. Hover on top of the red circle and press ``DELETE`` on keyboard.
 - Once you leave the map view, the file is saved on the server folder.
 
 <img src="https://github.com/mokdevel/DarcMods/blob/main/pics/s_gm_nva01.jpg" width=30% height=30%>
 
 ### Mission stats
-This only works for [GM PLR]
-GMs have a mission stats panel in the map. Open the map and click the list icon in the map tool menu. The icon is shown only for players with full GM rights.
+This only works in [GM]. GMs have a mission stats panel in the map. Open the map and click the list icon in the map tool menu. The icon is shown only for players with full GM rights.
 
 The panel has two tabs. Newest missions are shown first, 15 at a time. Use the ``<`` and ``>`` buttons next to the tabs to see newer and older missions.
 - **Active**: missions that are starting or running, with the mission id, type and state (``INIT``, ``SPAWN``, ``ACTIVE``, ``END``).
