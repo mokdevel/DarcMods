@@ -63,8 +63,7 @@ Notes
 - The stats are not saved. They start from zero when the server restarts.
 - The panel is in the normal map and is not in the GM editor map.
 
-<img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_missionsactive.jpg" width=30% height=30%> 
-<img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_missionscompleted.jpg" width=30% height=30%>
+<img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_missionsactive.jpg" width=20% height=20%> <img src="https://github.com/mokdevel/DarcMods/blob/main/pics/gm_missionscompleted.jpg" width=20% height=20%>
 
 ## Scenario properties - DarcMods tab
 Some of the ``dc_missionConfig.json`` parameters can be changed while the game is running. Open ``Scenario properties`` in GM and select the ``DarcMods`` tab. The values are changed on the server.
