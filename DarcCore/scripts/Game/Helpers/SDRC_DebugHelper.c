@@ -180,8 +180,8 @@ sealed class SDRC_DebugHelper
 			array<AIWaypoint> waypoints = {};
 			array<AIWaypoint> waypointsCycle = {};	
 			int shapeFlags = ShapeFlags.ONCE;
-			int color = Color.RED;
-			bool isCycle = false;
+			int color;
+			bool isCycle;
 			
 			vector p[pLimit];
 	
@@ -192,6 +192,8 @@ sealed class SDRC_DebugHelper
 				if (group != null)
 				{
 					int index = 0;
+					isCycle = false;		//Per group
+					color = Color.RED;		//Per group
 					
 					group.GetWaypoints(waypoints);
 					
@@ -220,7 +222,7 @@ sealed class SDRC_DebugHelper
 					{
 						p[index] = RaiseWaypointPos(waypoints[0]);
 						index++;
-						Shape.CreateLines(color, shapeFlags, p, index);
+						Shape.CreateLines(color, shapeFlags, p, index);		//2 points: group -> first waypoint
 						//Reset the index to draw the cycle properly
 						index = 0;										
 					}
@@ -238,7 +240,10 @@ sealed class SDRC_DebugHelper
 						{
 							AIWaypointCycle.Cast(wp).GetWaypoints(waypointsCycle);
 							foreach (AIWaypoint wpc : waypointsCycle)
-							{											
+							{
+								if (index >= (pLimit - 1))	//-1 to have a slot for closing the cycle
+									break;
+								
 								vector pos = RaiseWaypointPos(wpc);
 								p[index] = pos;
 								index++;
@@ -259,7 +264,8 @@ sealed class SDRC_DebugHelper
 						color = Color.BLUE;		//Cycle is blue
 					}
 					
-					if (index > 0)
+					//A line needs at least two points. E.g., an empty cycle waypoint gives only one.
+					if (index > 1)
 					{
 						Shape.CreateLines(color, shapeFlags, p, index);
 					}
