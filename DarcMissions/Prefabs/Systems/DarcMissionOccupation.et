@@ -15,12 +15,6 @@ SDRC_DarcMissionGM : "{C599195C442D7125}Prefabs/Compositions/Misc/CustomEntities
    m_bAutoRegister ALWAYS
    m_MissionType OCCUPATION
   }
-  SDRC_SCR_AttributesManagerEditorComponent "{6ACF46EE4BA8E794}" {
-   m_EffectsActivate {
-    SCR_UIEditorEffect "{6ACF46E19463DA69}" {
-    }
-   }
-  }
   RplComponent "{663310CA9879E103}" {
    Streamable Disabled
   }

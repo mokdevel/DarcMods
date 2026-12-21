@@ -5,7 +5,14 @@ No changes in mission jsons.
 
 ## Next release (unreleased)
 
-..empty..
+## 202612xx
+Main Features:
+* GM functionality: 
+  * New DarcMods tab in Scenario properties. Allows you to edit enemy faction weights, mission counts and delays. Changes are saved to dc_missionConfig.json. See [GM.md](GM.md).
+  * Mission stats list in the player map view with GM privileges. Shows active and completed missions with results.
+
+Fixes:
+* Removed a stale component from the Occupation mission prefab.
 
 ## 20261110.1
 Fixes:

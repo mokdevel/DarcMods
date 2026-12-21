@@ -73,6 +73,7 @@ The mission faction is defined in ``enemyFactions`` or individually per sub-miss
 * ``RHS_USAF, RHS_AFRF, RHS_ION``: RHS - [MOD](https://reforger.armaplatform.com/workshop/595F2BF2F44836FB-RHS-StatusQuo)
 * ``MEI`` : Middle East Insurgents - [MOD](https://reforger.armaplatform.com/workshop/64CEC8E005828E5D-MiddleEastInsurgents)
 * ``UK`` : British Forces - [MOD](https://reforger.armaplatform.com/workshop/5AE50EC5B8D6F4AE-BritishForces)
+  * The faction has 1983 and 1989 units, but these do not have separate faction name. Spawned AI will be a mix of both.
 * ``BALLIEN_BC_FACTION`` : Ballien Creatures - [MOD](https://reforger.armaplatform.com/workshop/6534B9CEB6D12EE7-BallienCreatures)
 * ``BACON_622120A5448725E3_FACTION`` : Bacon Zombies - [MOD](https://reforger.armaplatform.com/workshop/622120A5448725E3-BaconZombies)
 * ``PLASTICBANDIT`` : Bandit Faction - [MOD](https://reforger.armaplatform.com/workshop/66C4458756B32594-BanditFaction)
