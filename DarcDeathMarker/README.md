@@ -1,15 +1,15 @@
 # DarcDeathMarker
 <img src="https://github.com/mokdevel/DarcMods/blob/main/DarcDeathMarker/thumbnail.png" width=30% height=30%>
 
-The mod creates a map marker on the position where you died. The marker is active 10 minutes and disappears after that. If you die again, another marker replaces the previous one.
+The mod creates a map marker on the position where you died. The marker is active 15 minutes and disappears after that. If you die again, another marker replaces the previous one. Visibility of the marker can be set as player only, faction only or everyone.
 
 ## Installation
 Just activate the mod (and dependencies) and you're good to go.
 
-## Configuration
-No configuration options.
+# Configuration
+Configuration is done in dc_deathMarkerConfig.json file located in DarcMods folder inside your profile.
 
-## Core config
+## Parameters
 Example: [dc_deathMarkerConfig.json](https://github.com/mokdevel/DarcMods/blob/main/DarcDeathMarker/ExampleConfigs/dc_deathMarkerConfig.json)
 ```
 jsonVersion : Version of the json structure. Do not modify.
@@ -26,10 +26,14 @@ SDRC_EDeathMarkerVisibility visibility : Who sees the marker.
 
 # Version history
 
-## 202612xx
+## 20261221
 Main feature: 
-* DeathMarker visibility can be limited also to the player.
-* 
+* DeathMarker ``visibility`` can be limited also to the player.
+  0 = NONE : No death marker is created.
+  1 = EVERYONE : Everyone sees the marker.
+  2 = FACTION : Only players in the same faction as the dead player.
+  3 = PLAYER : Only the player who died.  
+* dc_deathMarkerConfig.json file auto updates itself.
 
 ## 202609xx
 Fixes:
